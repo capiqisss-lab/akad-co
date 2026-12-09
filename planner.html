@@ -1142,7 +1142,7 @@ body{padding-bottom:calc(112px + var(--safe-bottom));}.bottom-nav{position:fixed
     <!-- Compact Header -->
     <header class="brand-header">
       <div class="brand-left">
-        <div id="monogramSeal" class="monogram-seal">I&amp;I</div>
+        <div id="monogramSeal" class="monogram-seal">Q&amp;S</div>
         <div style="min-width:0;">
           <span class="brand-wordmark">w.p by qissya</span>
           <span id="dossierSubtitle" class="brand-sub">Our Little Forever · Paris &amp; Penang</span>
@@ -3325,7 +3325,6 @@ body{padding-bottom:calc(112px + var(--safe-bottom));}.bottom-nav{position:fixed
         document.body.classList.remove("sky-theme-morning", "sky-theme-golden", "sky-theme-starlit");
         document.body.classList.add(`sky-theme-${modeKey}`);
 
-        document.getElementById("monogramSeal").textContent = getMonogram(ws);
         document.getElementById("dossierSubtitle").textContent = `Our Little Forever · ${ws.location}`;
         const confirmedPax = ws.guests.filter(g => g.status === "Confirmed").reduce((s, g) => s + Number(g.pax || 0), 0);
         document.getElementById("headerPaxCount").textContent = confirmedPax || ws.rsvpPax;
