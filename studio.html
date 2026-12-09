@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Capiq Studio | Enquiry Tracker (Local Demo)</title>
+<meta name="theme-color" content="#f2f7fa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root{
+    --bg:#f2f7fa; --card:#ffffff; --ink:#143247; --pewter:#4d677d;
+    --accent:#1b6388; --accent-deep:#124865; --hairline:#d6e4ee; --danger:#b42318;
+    --font-sans:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --font-serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+    --ease-out:cubic-bezier(0.22,1,0.36,1);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+    font-family:var(--font-sans);font-size:16px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  /* Moving background: soft clouds drift continuously behind content at different speeds */
+  #bgMotion{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .cloud{position:absolute;left:0;width:120px;height:32px;border-radius:999px;background:#ffffff;opacity:.85;filter:drop-shadow(0 12px 16px rgba(70,120,160,.16));animation:cloudDrift 90s linear infinite;will-change:transform}
+  .cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+  .cloud::before{width:56px;height:56px;top:-26px;left:20px}
+  .cloud::after{width:40px;height:40px;top:-16px;right:16px}
+  .cloud.c1{top:5%;width:150px;height:38px;opacity:.9;animation-duration:105s;animation-delay:-28s}
+  .cloud.c2{top:16%;width:92px;height:26px;opacity:.65;animation-duration:74s;animation-delay:-52s}
+  .cloud.c3{top:31%;width:180px;height:42px;opacity:.55;animation-duration:135s;animation-delay:-85s}
+  .cloud.c4{top:58%;width:110px;height:30px;opacity:.7;animation-duration:96s;animation-delay:-18s}
+  .cloud.c5{top:76%;width:140px;height:34px;opacity:.5;animation-duration:122s;animation-delay:-64s}
+  .cloud.c6{top:42%;width:76px;height:22px;opacity:.6;animation-duration:66s;animation-delay:-40s}
+  @keyframes cloudDrift{from{transform:translateX(-240px)}to{transform:translateX(112vw)}}
+  .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:28px 18px 56px;animation:riseIn .4s var(--ease-out) both}
+  .notice{position:relative;z-index:1;padding:8px;text-align:center;background:#e4eff7;font-size:12.5px}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pewter);margin:0 0 6px}
+  h1{font-family:var(--font-serif);font-size:clamp(34px,7vw,46px);font-weight:700;line-height:1.08;margin:4px 0 8px}
+  h2{font-family:var(--font-serif);font-size:24px;font-weight:700;margin:0 0 10px}
+  .card{background:var(--card);border:1px solid var(--hairline);border-radius:18px;padding:22px;margin:16px 0}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;
+    padding:12px 20px;border-radius:12px;border:1px solid var(--accent);
+    font-family:var(--font-sans);font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;
+    transition:transform .15s var(--ease-out),background-color .18s ease,border-color .18s ease,box-shadow .18s ease;
+  }
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-deep);transform:translateY(-1px);box-shadow:0 8px 20px rgba(27,99,136,.28)}
+  .btn-ghost{background:var(--card);color:var(--ink);border-color:var(--hairline)}
+  .btn-ghost:hover{border-color:#9fc0d8;transform:translateY(-1px)}
+  .btn:active{transform:scale(.97)}
+  .btn-sm{min-height:40px;padding:8px 14px;font-size:13.5px}
+  .btn-danger{color:var(--danger);border-color:rgba(180,35,24,.3);background:#fff}
+  .btn-danger:hover{border-color:var(--danger);transform:translateY(-1px)}
+  .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(27,99,136,.45);outline-offset:2px}
+  form{display:grid;gap:12px}
+  @media(min-width:560px){form{grid-template-columns:1fr 180px auto;align-items:end}}
+  .field label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px}
+  .field input,.field select{
+    width:100%;border:1px solid #bfd3e2;background:#fff;border-radius:10px;
+    padding:11px 12px;font-family:var(--font-sans);font-size:16px;color:var(--ink);min-height:48px;
+  }
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--hairline)}
+  .row:last-child{border-bottom:none}
+  .row strong{display:block;font-size:15px}
+  .row small{color:var(--pewter)}
+  .badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#edf5fc;color:var(--accent);white-space:nowrap}
+  .empty{color:var(--pewter);margin:0}
+  @keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    #bgMotion{display:none}
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+<div id="bgMotion" aria-hidden="true"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i><i class="cloud c4"></i><i class="cloud c5"></i><i class="cloud c6"></i></div>
+<div class="notice">Local demonstration only · Use fictional enquiries · <a href="index.html">Storefront</a></div>
+<main class="wrap">
+  <p class="kicker">Capiq Studio</p>
+  <h1>Seller Studio</h1>
+  <p style="color:var(--pewter);margin:0">Track enquiries for the Essential, Together and Signature packages. Stored only in this browser.</p>
+
+  <section class="card" aria-labelledby="addTitle">
+    <h2 id="addTitle">New enquiry</h2>
+    <form id="f">
+      <div class="field">
+        <label for="nameInput">Couple reference</label>
+        <input id="nameInput" name="name" required placeholder="e.g. Aina &amp; Danial" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="packageInput">Package</label>
+        <select id="packageInput" name="package">
+          <option>Essential</option>
+          <option selected>Together</option>
+          <option>Signature</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Add enquiry</button>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="listTitle">
+    <h2 id="listTitle">Enquiries</h2>
+    <p style="color:var(--pewter);font-size:13.5px;margin:0 0 8px">Sample rows below are fictional so you can see the layout. Remove them any time.</p>
+    <div id="list"></div>
+  </section>
+
+  <div class="btn-row">
+    <a class="btn btn-ghost" href="index.html">Back to Storefront</a>
+    <a class="btn btn-primary" href="planner.html">Open planner demo</a>
+  </div>
+</main>
+<script>
+  var KEY = 'akad-studio-demo';
+  var SAMPLE = [
+    { name: 'Sample: Aina & Danial (fictional)', package: 'Together' },
+    { name: 'Sample: Priya & Leo (fictional)', package: 'Essential' },
+    { name: 'Sample: Mei & Arif (fictional)', package: 'Signature' }
+  ];
+  var rows = [];
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw === null) {
+      rows = SAMPLE.slice();
+      localStorage.setItem(KEY, JSON.stringify(rows));
+    } else {
+      rows = JSON.parse(raw) || [];
+    }
+  } catch (e) { rows = SAMPLE.slice(); }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch (e) {}
+    render();
+  }
+  function render() {
+    var el = document.getElementById('list');
+    el.replaceChildren();
+    if (!rows.length) {
+      var p = document.createElement('p');
+      p.className = 'empty';
+      p.textContent = 'No enquiries yet. Add the first one above.';
+      el.append(p);
+      return;
+    }
+    rows.forEach(function (r, i) {
+      var wrap = document.createElement('div');
+      wrap.className = 'row';
+      var left = document.createElement('div');
+      var title = document.createElement('strong');
+      title.textContent = r.name;
+      var sub = document.createElement('small');
+      sub.textContent = 'Package enquiry';
+      left.append(title, sub);
+      var right = document.createElement('div');
+      right.className = 'btn-row';
+      var badge = document.createElement('span');
+      badge.className = 'badge';
+      badge.textContent = r.package;
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'btn btn-ghost btn-sm btn-danger';
+      del.textContent = 'Remove';
+      del.setAttribute('aria-label', 'Remove enquiry ' + r.name);
+      del.onclick = function () { rows.splice(i, 1); save(); };
+      right.append(badge, del);
+      wrap.append(left, right);
+      el.append(wrap);
+    });
+  }
+  document.getElementById('f').onsubmit = function (e) {
+    e.preventDefault();
+    var data = Object.fromEntries(new FormData(e.target));
+    data.name = String(data.name || '').trim();
+    if (!data.name) return;
+    rows.push(data);
+    save();
+    e.target.reset();
+    document.getElementById('nameInput').focus();
+  };
+  render();
+</script>
+</body>
+</html>

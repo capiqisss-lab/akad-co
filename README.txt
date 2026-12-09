@@ -1,0 +1,1 @@
+Deploy to a separate test site. Storefront index.html; planner.html local demo; studio.html local enquiry tracker. No authentication, payments or cloud sync. Do not enter real customer data. V20 data is not automatically imported. Supabase integration and security testing remain necessary.

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akad &amp; Co. | Wedding Planning Companion</title>
+<meta name="theme-color" content="#f2f7fa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root{
+    --bg:#f2f7fa; --card:#ffffff; --ink:#143247; --pewter:#4d677d;
+    --accent:#1b6388; --accent-deep:#124865; --gold:#b59257; --hairline:#d6e4ee;
+    --font-sans:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --font-serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+    --ease-out:cubic-bezier(0.22,1,0.36,1);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+    font-family:var(--font-sans);font-size:16px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  /* Moving background: soft clouds drift continuously behind content at different speeds */
+  #bgMotion{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .cloud{position:absolute;left:0;width:120px;height:32px;border-radius:999px;background:#ffffff;opacity:.85;filter:drop-shadow(0 12px 16px rgba(70,120,160,.16));animation:cloudDrift 90s linear infinite;will-change:transform}
+  .cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+  .cloud::before{width:56px;height:56px;top:-26px;left:20px}
+  .cloud::after{width:40px;height:40px;top:-16px;right:16px}
+  .cloud.c1{top:5%;width:150px;height:38px;opacity:.9;animation-duration:105s;animation-delay:-28s}
+  .cloud.c2{top:16%;width:92px;height:26px;opacity:.65;animation-duration:74s;animation-delay:-52s}
+  .cloud.c3{top:31%;width:180px;height:42px;opacity:.55;animation-duration:135s;animation-delay:-85s}
+  .cloud.c4{top:58%;width:110px;height:30px;opacity:.7;animation-duration:96s;animation-delay:-18s}
+  .cloud.c5{top:76%;width:140px;height:34px;opacity:.5;animation-duration:122s;animation-delay:-64s}
+  .cloud.c6{top:42%;width:76px;height:22px;opacity:.6;animation-duration:66s;animation-delay:-40s}
+  @keyframes cloudDrift{from{transform:translateX(-240px)}to{transform:translateX(112vw)}}
+  .wrap{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:28px 18px 56px}
+  .notice{position:relative;z-index:1;padding:8px;text-align:center;background:#e4eff7;font-size:12.5px}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pewter);margin:0 0 6px}
+  h1{font-family:var(--font-serif);font-size:clamp(38px,8vw,58px);font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:6px 0 10px;text-rendering:optimizeLegibility}
+  h2{font-family:var(--font-serif);font-size:28px;font-weight:700;margin:0 0 6px}
+  p{margin:0 0 14px}
+  .lead{color:var(--pewter);font-size:17px;max-width:620px}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;
+    padding:12px 22px;border-radius:12px;border:1px solid var(--accent);
+    font-family:var(--font-sans);font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;
+    transition:transform .15s var(--ease-out),background-color .18s ease,border-color .18s ease,box-shadow .18s ease;
+  }
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-deep);transform:translateY(-1px);box-shadow:0 8px 20px rgba(27,99,136,.28)}
+  .btn-ghost{background:var(--card);color:var(--ink);border-color:var(--hairline)}
+  .btn-ghost:hover{border-color:#9fc0d8;transform:translateY(-1px)}
+  .btn:active{transform:scale(.97)}
+  .btn:focus-visible,a:focus-visible{outline:3px solid rgba(27,99,136,.45);outline-offset:2px}
+  .hero{padding:34px 0 8px;animation:riseIn .45s var(--ease-out) both}
+  .packages{display:grid;gap:14px;margin-top:16px}
+  @media(min-width:700px){.packages{grid-template-columns:repeat(3,1fr)}}
+  .package{
+    background:var(--card);border:1px solid var(--hairline);border-radius:18px;padding:22px;
+    animation:riseIn .4s var(--ease-out) both;transition:transform .18s var(--ease-out),box-shadow .18s ease,border-color .18s ease;
+  }
+  .package:nth-child(2){animation-delay:.06s}
+  .package:nth-child(3){animation-delay:.12s}
+  @media(hover:hover){.package:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(20,50,71,.14);border-color:#b8d2e6}}
+  .package.featured{border:2px solid var(--accent)}
+  .price{font-family:var(--font-serif);font-size:38px;font-weight:700;line-height:1;margin:8px 0 4px}
+  .price small{font-size:15px;font-family:var(--font-sans);font-weight:600;color:var(--pewter)}
+  .package ul{margin:10px 0 0;padding-left:18px;color:var(--pewter)}
+  .package li{margin:4px 0}
+  @keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .fineprint{color:var(--pewter);font-size:13.5px;margin-top:22px}
+  footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--hairline);color:var(--pewter);font-size:13px}
+  footer a{color:var(--accent);font-weight:600}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    #bgMotion{display:none}
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+<div id="bgMotion" aria-hidden="true"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i><i class="cloud c4"></i><i class="cloud c5"></i><i class="cloud c6"></i></div>
+<div class="notice">Local demonstration · No cloud account or payment processing</div>
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">Capiq Studio · Wedding planning companion</p>
+    <h1>Plan your forever, together.</h1>
+    <p class="lead">Akad &amp; Co. keeps your akad nikah, resepsi and bertandang in one calm planner: checklist, tabung savings, vendors, guests and your wedding day schedule.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="planner.html">Open the planner demo</a>
+      <a class="btn btn-ghost" href="studio.html">Seller Studio demo</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="packagesTitle">
+    <h2 id="packagesTitle">Proposed packages</h2>
+    <p style="color:var(--pewter);margin:0">Preview pricing while the commercial release is prepared. No checkout yet.</p>
+    <div class="packages">
+      <article class="package">
+        <p class="kicker">Essential</p>
+        <p class="price">RM29 <small>one time</small></p>
+        <ul>
+          <li>Local planner on your device</li>
+          <li>Checklist, savings jars and guest list</li>
+          <li>Akad, resepsi and bertandang views</li>
+        </ul>
+      </article>
+      <article class="package featured">
+        <p class="kicker">Together</p>
+        <p class="price">RM79 <small>one time</small></p>
+        <ul>
+          <li>Everything in Essential</li>
+          <li>Planned cloud sync for both partners</li>
+          <li>Planned KahwinKita RSVP sync</li>
+        </ul>
+      </article>
+      <article class="package">
+        <p class="kicker">Signature</p>
+        <p class="price">RM149 <small>one time</small></p>
+        <ul>
+          <li>Everything in Together</li>
+          <li>Planned custom branding</li>
+          <li>Priority setup from Capiq Studio</li>
+        </ul>
+      </article>
+    </div>
+    <p class="fineprint">Preview only. No checkout, cloud accounts or payments yet. Sample data in the demo is fictional and stored only in your browser.</p>
+  </section>
+
+  <footer>
+    Built by Capiq Studio. Try the <a href="planner.html">planner demo</a> with sample data in every section.
+  </footer>
+</main>
+</body>
+</html>
