@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Akad &amp; Co. — Our Little Forever · Paris &amp; Malaysian Wedding OS</title>
+  <title>akadbyqissya — Our Little Forever · Paris &amp; Malaysian Wedding OS</title>
   <style>
     /* Fonts load via <link> in <head> (not @import) so they start fetching immediately. Cormorant Garamond = wedding serif voice; Plus Jakarta Sans = clear UI sans. */
 
@@ -1113,7 +1113,7 @@ body{padding-bottom:calc(112px + var(--safe-bottom));}.bottom-nav{position:fixed
     }
     @media print{#bgMotion{display:none}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f2f7fa"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Akad &amp; Co."><link rel="apple-touch-icon" href="icon-192.png"></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f2f7fa"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="akadbyqissya"><link rel="apple-touch-icon" href="icon-192.png"></head>
 <body><div id="bgMotion" aria-hidden="true"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i><i class="cloud c4"></i><i class="cloud c5"></i><i class="cloud c6"></i></div><div class="demo-notice" style="padding:8px;text-align:center;background:#e4eff7;font-size:12.5px">Local demonstration with sample data · No cloud account or payment processing · <a href="./index.html">Storefront</a></div>
   <div id="theaterBackdrop" class="theater-backdrop"></div>
 
@@ -1144,7 +1144,7 @@ body{padding-bottom:calc(112px + var(--safe-bottom));}.bottom-nav{position:fixed
       <div class="brand-left">
         <div id="monogramSeal" class="monogram-seal">I&amp;I</div>
         <div style="min-width:0;">
-          <span class="brand-wordmark">Akad &amp; Co.</span>
+          <span class="brand-wordmark">akadbyqissya</span>
           <span id="dossierSubtitle" class="brand-sub">Our Little Forever · Paris &amp; Penang</span>
         </div>
       </div>
@@ -3496,7 +3496,7 @@ body{padding-bottom:calc(112px + var(--safe-bottom));}.bottom-nav{position:fixed
             </div>
             <p style="margin:4px 0;">${escapeHtml(task.note || "No additional notes.")}</p>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-              <a href="https://wa.me/?text=${encodeURIComponent(`Akad & Co. Reminder (${ws.coupleNames}): ${task.title} [${ownerName}]`)}" target="_blank" rel="noopener" class="btn-porcelain">WhatsApp</a>
+              <a href="https://wa.me/?text=${encodeURIComponent(`akadbyqissya Reminder (${ws.coupleNames}): ${task.title} [${ownerName}]`)}" target="_blank" rel="noopener" class="btn-porcelain">WhatsApp</a>
               <button type="button" id="modalToggleTaskBtn" class="btn-cerulean">${task.done ? "Reopen Task" : "Mark Complete"}</button>
             </div>
           `;
@@ -4138,7 +4138,7 @@ body{padding-bottom:calc(112px + var(--safe-bottom));}.bottom-nav{position:fixed
             <strong>${escapeHtml(ws.coupleNames)} · ${escapeHtml(ws.location)}</strong>
             <span style="font-size:12px; color:var(--ink-pewter);">Mode: ${isCloud ? `Legacy local mode` : "Local-Only / Zero-Cloud"}</span>
           </div>
-          <button type="button" id="exportStandaloneHtmlBtn" class="btn-cerulean">Export Locked Client HTML (Akad-Co-${escapeHtml(ws.slug)}.html)</button>
+          <button type="button" id="exportStandaloneHtmlBtn" class="btn-cerulean">Export Locked Client HTML (akadbyqissya-${escapeHtml(ws.slug)}.html)</button>
         `;
         openModal("privacyInspectorModal");
         document.getElementById("exportStandaloneHtmlBtn").onclick = () => {
@@ -4157,10 +4157,10 @@ body{padding-bottom:calc(112px + var(--safe-bottom));}.bottom-nav{position:fixed
           const url = URL.createObjectURL(blob);
           const a = document.createElement("a");
           a.href = url;
-          a.download = `Akad-Co-${ws.slug}.html`;
+          a.download = `akadbyqissya-${ws.slug}.html`;
           a.click();
           setTimeout(() => URL.revokeObjectURL(url), 10000);
-          showToast(`Exported Akad-Co-${ws.slug}.html`, false);
+          showToast(`Exported akadbyqissya-${ws.slug}.html`, false);
         };
       });
 
@@ -4176,7 +4176,7 @@ body{padding-bottom:calc(112px + var(--safe-bottom));}.bottom-nav{position:fixed
 
       document.getElementById("backupJsonBtn").onclick = () => {
         const ws = getActiveWorkspace();
-        const blob = new Blob([JSON.stringify({ app: "Akad & Co.", workspace: ws }, null, 2)], { type: "application/json" });
+        const blob = new Blob([JSON.stringify({ app: "akadbyqissya", workspace: ws }, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
@@ -4268,6 +4268,6 @@ body{padding-bottom:calc(112px + var(--safe-bottom));}.bottom-nav{position:fixed
 (()=>{if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('./sw.js').catch(console.warn);
 let promptEvent; window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;});
 const settings=document.getElementById('preferences'); if(!settings)return;
-const panel=document.createElement('section');panel.style.cssText='margin-top:16px;padding-top:14px;border-top:1px solid var(--hairline)';panel.innerHTML='<p class="card-kicker">Mobile app</p><button type="button" class="btn-porcelain" style="width:100%">Install Akad &amp; Co.</button><p style="font-size:12px;color:var(--ink-pewter)">On iPhone, open in Safari, tap Share, then Add to Home Screen.</p>';settings.append(panel);panel.querySelector('button').onclick=async()=>{if(promptEvent){await promptEvent.prompt();promptEvent=null;}else if(navigator.standalone||matchMedia('(display-mode: standalone)').matches){alert('Akad & Co. is already installed.');}else{alert('On iPhone: Safari → Share → Add to Home Screen. On Android: browser menu → Install app.');}};
+const panel=document.createElement('section');panel.style.cssText='margin-top:16px;padding-top:14px;border-top:1px solid var(--hairline)';panel.innerHTML='<p class="card-kicker">Mobile app</p><button type="button" class="btn-porcelain" style="width:100%">Install akadbyqissya</button><p style="font-size:12px;color:var(--ink-pewter)">On iPhone, open in Safari, tap Share, then Add to Home Screen.</p>';settings.append(panel);panel.querySelector('button').onclick=async()=>{if(promptEvent){await promptEvent.prompt();promptEvent=null;}else if(navigator.standalone||matchMedia('(display-mode: standalone)').matches){alert('akadbyqissya is already installed.');}else{alert('On iPhone: Safari → Share → Add to Home Screen. On Android: browser menu → Install app.');}};
 })();</script></body>
 </html>
